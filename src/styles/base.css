@@ -291,8 +291,6 @@ samp {
 
 .prose img {
   width: 100%;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
 }
 
 .prose table {
@@ -335,8 +333,6 @@ samp {
 }
 
 .fig__frame {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
   background: var(--paper);
   overflow: hidden;
 }
@@ -512,8 +508,6 @@ samp {
 .demo__media {
   position: relative;
   aspect-ratio: 4 / 3;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
   background: var(--paper);
   overflow: hidden;
 }

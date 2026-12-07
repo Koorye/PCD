@@ -89,8 +89,8 @@ onBeforeUnmount(() => {
   display: block;
   width: 100%;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
+  border: 0;
+  border-radius: 0;
   background: var(--paper);
   overflow: hidden;
   cursor: zoom-in;

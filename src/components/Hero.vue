@@ -1,7 +1,7 @@
 <script setup>
 /**
- * The cover: title block, authors, actions, the news line and the
- * four-number statement band, followed by the overview film.
+ * The cover: title block and authors, the overview film, then the key
+ * numbers, the news line and the paper actions underneath.
  */
 import Video from './sections/Video.vue'
 import { PAPER_ACTIONS } from '../data/paper'
@@ -80,6 +80,46 @@ const stats = [
 
       <p class="hero__notes">*Equal contribution &nbsp;·&nbsp; †Corresponding author</p>
 
+    </div>
+
+    <div class="hero__film shell">
+      <Video />
+    </div>
+
+    <div class="stats shell" aria-label="Key results">
+      <div v-for="stat in stats" :key="stat.label" class="stat">
+        <p class="stat__value">{{ stat.value }}</p>
+        <p class="stat__label">{{ stat.label }}</p>
+        <p class="stat__sub">{{ stat.sub }}</p>
+      </div>
+    </div>
+
+    <div class="hero__inner shell hero__below">
+      <details class="news">
+        <summary class="news__summary">
+          <span class="news__tag">News</span>
+          <span class="news__latest">
+            <span class="news__date">{{ news[0].date }}</span>
+            {{ news[0].text }}
+          </span>
+          <span class="news__toggle">
+            All updates
+            <svg viewBox="0 0 12 8" aria-hidden="true">
+              <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </summary>
+        <ul class="news__list">
+          <li v-for="item in news" :key="item.date + item.text">
+            <span class="news__date">{{ item.date }}</span>
+            <a :href="item.href" target="_blank" rel="noopener noreferrer">
+              <span v-if="item.hot" class="news__hot" aria-hidden="true"></span>{{ item.text }}
+            </a>
+          </li>
+        </ul>
+      </details>
+
       <div class="hero__actions">
         <a
           v-for="action in actions"
@@ -105,43 +145,6 @@ const stats = [
           {{ action.name }}
         </a>
       </div>
-
-      <details class="news">
-        <summary class="news__summary">
-          <span class="news__tag">News</span>
-          <span class="news__latest">
-            <span class="news__date">{{ news[0].date }}</span>
-            {{ news[0].text }}
-          </span>
-          <span class="news__toggle">
-            All updates
-            <svg viewBox="0 0 12 8" aria-hidden="true">
-              <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-        </summary>
-        <ul class="news__list">
-          <li v-for="item in news" :key="item.date + item.text">
-            <span class="news__date">{{ item.date }}</span>
-            <a :href="item.href" target="_blank" rel="noopener noreferrer">
-              <span v-if="item.hot" class="news__hot" aria-hidden="true"></span>{{ item.text }}
-            </a>
-          </li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="stats shell" aria-label="Key results">
-      <div v-for="stat in stats" :key="stat.label" class="stat">
-        <p class="stat__value">{{ stat.value }}</p>
-        <p class="stat__label">{{ stat.label }}</p>
-        <p class="stat__sub">{{ stat.sub }}</p>
-      </div>
-    </div>
-
-    <div class="hero__film shell">
-      <Video />
     </div>
   </section>
 </template>
@@ -151,6 +154,7 @@ const stats = [
   position: relative;
   overflow: hidden;
   padding-top: clamp(2.4rem, 5vw, 3.8rem);
+  padding-bottom: clamp(2.4rem, 4vw, 3.4rem);
   border-bottom: 1px solid var(--line);
   background:
     radial-gradient(900px 420px at 50% -12%, #dfeef9 0%, rgba(223, 238, 249, 0) 68%),
@@ -397,7 +401,10 @@ const stats = [
 
 .hero__film {
   margin-top: clamp(2rem, 4vw, 3rem);
-  padding-bottom: clamp(2.4rem, 4vw, 3.6rem);
+}
+
+.hero__below {
+  margin-top: 0;
 }
 
 .hero__film :deep(.fig) {

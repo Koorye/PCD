@@ -68,13 +68,6 @@ const base = import.meta.env.BASE_URL
   justify-content: space-between;
 }
 
-/* Fig. 2 is a screenshot rather than a plotted figure: let it sit on the
-   page without a drawn frame. */
-.split__fig .fig__frame {
-  border: 0;
-  border-radius: 0;
-}
-
 /* Tune the right column to the height of the figure on the left. The
    paragraphs come from MDX, so they are reached with :deep. */
 .split__text :deep(p) {
