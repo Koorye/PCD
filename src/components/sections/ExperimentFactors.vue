@@ -1,27 +1,24 @@
 <script setup>
-import experiment from '../mds/experiment_factors.mdx';
+import experiment from '../mds/experiment_factors.mdx'
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
-  <div v-animate-onscroll="'animated fadeInUp'">
+  <div class="exp">
+    <div class="subhead">
+      <h3>Robustness</h3>
+      <p class="subhead__meta">unseen factors</p>
+    </div>
 
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-            <el-image src="./factors.png" class="caption-img" fit="cover" />
-            <experiment class="caption-text" />
-        </el-col>
-    </el-row>
-
+    <figure class="fig">
+      <div class="fig__frame">
+        <img :src="base + 'factors.png'" alt="Success rates across spurious-correlation factors with and without PCD"
+          width="1847" height="1113" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 06</span>
+        <div class="fig__text"><experiment /></div>
+      </figcaption>
+    </figure>
   </div>
 </template>
-
-<style scoped>
-
-.caption-img {
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
-}
-
-</style>

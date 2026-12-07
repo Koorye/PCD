@@ -1,36 +1,24 @@
 <script setup>
-import experiment from '../mds/experiment_simpler.mdx';
+import experiment from '../mds/experiment_simpler.mdx'
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
-  <div id="experiments" v-animate-onscroll="'animated fadeInUp'">
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-            <h1 class="title">Experiment</h1>
-            <el-image src="./simpler_results.png" class="caption-img" fit="cover" />
-            <experiment class="caption-text" />
-        </el-col>
-    </el-row>
+  <div class="exp">
+    <div class="subhead">
+      <h3>SIMPLER simulation</h3>
+      <p class="subhead__meta">9 tasks · 3 policies</p>
+    </div>
 
+    <figure class="fig">
+      <div class="fig__frame">
+        <img :src="base + 'simpler_results.png'" alt="SIMPLER success rates for OpenVLA, Octo and pi-zero with and without PCD"
+          width="2041" height="615" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 04</span>
+        <div class="fig__text"><experiment /></div>
+      </figcaption>
+    </figure>
   </div>
 </template>
-
-<style scoped>
-
-.title {
-  margin-bottom: 20px;
-}
-
-.caption-img {
-    width: 100%;
-    margin: 0;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
-}
-
-.caption-text {
-    margin: 20px 0;
-}
-
-</style>

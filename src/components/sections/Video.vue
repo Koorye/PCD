@@ -1,46 +1,38 @@
-<script>
-// public 目录资源需用 BASE_URL 拼接，避免部署到 /PCD/ 子路径后 404
+<script setup>
+// public assets are addressed through BASE_URL so the page also works
+// when it is deployed under a repository sub-path such as /PCD/.
 const videoSrc = import.meta.env.BASE_URL + 'videos/overview.mp4'
-
-export default {
-  name: 'Video',
-  data() {
-    return {
-      videoSrc,
-    };
-  },
-};
 </script>
 
 <template>
-  <div>
-    <!-- 每个网站的视频的iframe可能不一致，最好在这里手动调整 -->
-    <el-row justify="center">
-      <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12" >
-
-        <!-- local -->
-        <el-container class="video-container">
-          <video autoplay controls loop muted :src="videoSrc"></video>
-        </el-container>
-      </el-col>
-    </el-row>
-  </div>
+  <figure class="fig fig--film">
+    <div class="fig__frame">
+      <video
+        :src="videoSrc"
+        autoplay
+        controls
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        aria-label="Overview of Policy Contrastive Decoding"
+      ></video>
+    </div>
+    <figcaption class="fig__cap">
+      <span class="fig__label">Film</span>
+      <span class="fig__text">
+        PCD contrasts action distributions from the original and the object-masked
+        observation at test time — no fine-tuning, no access to model weights.
+      </span>
+    </figcaption>
+  </figure>
 </template>
 
 <style scoped>
-
-.video-container {
-  margin: 24px 0;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--pcd-border);
-  box-shadow: var(--pcd-shadow-soft);
-}
-
-iframe, video {
+video {
   aspect-ratio: 16 / 9;
   width: 100%;
   display: block;
+  background: #0e1822;
 }
-
 </style>

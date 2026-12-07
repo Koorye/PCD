@@ -1,24 +1,21 @@
 <script setup>
-import abstract from '../mds/abstract.mdx';
+import abstract from '../mds/abstract.mdx'
+import SectionHead from '../SectionHead.vue'
 </script>
 
 <template>
-  <div id="abstract" class="abstract-box" v-animate-onscroll="'animated fadeInUp'">
-    <!-- <el-divider /> -->
-
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-            <abstract />
-        </el-col>
-    </el-row>
-
-  </div>
+  <section id="abstract" class="sec">
+    <SectionHead index="03" kicker="Abstract" title="Abstract" />
+    <div class="prose prose--lead">
+      <abstract />
+    </div>
+  </section>
 </template>
 
 <style scoped>
-
-.abstract-box {
-  margin-top: 40px;
+.prose--lead :deep(p:first-of-type) {
+  color: var(--ink);
+  font-size: var(--fs-lead);
+  line-height: 1.65;
 }
-
 </style>

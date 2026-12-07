@@ -1,29 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- The loading of KaTeX is deferred to speed up page rendering -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+    <title>PCD: Policy Contrastive Decoding for Robotic Foundation Models</title>
+    <meta
+      name="description"
+      content="Policy Contrastive Decoding (PCD) is a training-free plugin that redirects robot policies toward object-relevant visual cues by contrasting action distributions from original and object-masked observations. ICLR 2026."
+    />
+    <meta
+      name="keywords"
+      content="Policy Contrastive Decoding, PCD, robotic foundation models, robot manipulation, vision-language-action, OpenVLA, Octo, pi-zero, ICLR 2026"
+    />
+    <meta name="author" content="Shihan Wu, Xu Luo, Ji Zhang, Junlin Xie, Jingkuan Song, Heng Tao Shen, Lianli Gao" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://koorye.github.io/PCD/" />
 
-    <!-- To automatically render math in text elements, include the auto-render extension: -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
-        onload="renderMathInElement(document.body);"></script>
-    
-    <!-- 注意：animate.css 保持关闭。v-animate-onscroll 的类名依赖此样式，一旦启用，
-         CDN 加载失败会导致所有带动画的区块停留在透明状态（内容不可见）。 -->
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.5.2/animate.min.css"> -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PCD: Policy Contrastive Decoding for Robotic Foundation Models" />
+    <meta
+      property="og:description"
+      content="A training-free test-time plugin that improves robot policies by contrasting original and object-masked action distributions. ICLR 2026."
+    />
+    <meta property="og:url" content="https://koorye.github.io/PCD/" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Inter:wght@400;500;600;700&family=Noto+Sans&display=swap" rel="stylesheet">
-    
-    <meta charset="UTF-8">
-    <meta name="keywords" content="Policy Contrastive Decoding">
-    <meta name="description" content="policy contrastive decoding">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Policy Contrastive Decoding</title>
+    <!-- KaTeX styles; the renderer runs at build time through rehype-katex. -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+      integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP"
+      crossorigin="anonymous"
+    />
   </head>
   <body>
     <div id="app"></div>
-    <script type="module" src="src/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

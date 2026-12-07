@@ -1,31 +1,24 @@
 <script setup>
-import experiment from '../mds/experiment_real.mdx';
+import experiment from '../mds/experiment_real.mdx'
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
-  <div v-animate-onscroll="'animated fadeInUp'">
+  <div class="exp">
+    <div class="subhead">
+      <h3>Real world</h3>
+      <p class="subhead__meta">6 tasks · π₀</p>
+    </div>
 
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-            <el-image src="./real_results.png" class="caption-img" fit="cover" />
-            <experiment class="caption-text" />
-        </el-col>
-    </el-row>
-
+    <figure class="fig">
+      <div class="fig__frame">
+        <img :src="base + 'real_results.png'" alt="Real-world success rates and time costs with and without PCD"
+          width="2241" height="681" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 05</span>
+        <div class="fig__text"><experiment /></div>
+      </figcaption>
+    </figure>
   </div>
 </template>
-
-<style scoped>
-
-.caption-img {
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
-}
-
-.caption-text {
-    margin: 20px 0;
-}
-
-</style>

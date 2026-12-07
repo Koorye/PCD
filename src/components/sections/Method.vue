@@ -1,100 +1,126 @@
 <script setup>
-import { Right } from '@element-plus/icons-vue'
-import method from '../mds/method.mdx';
+import method from '../mds/method.mdx'
+import SectionHead from '../SectionHead.vue'
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
-  <div id="method" v-animate-onscroll="'animated fadeInUp'">
-    <el-row justify="center">
-        <el-col :xs="28" :sm="24" :md="20" :lg="16" :xl="12">
-          <h1>Method</h1>
-            <div class="caption-box">
-                <el-image src="./method.png" class="caption-img" fit="cover" />
-                <method class="caption-text" />
-            </div>
+  <section id="method" class="sec">
+    <SectionHead
+      index="05"
+      kicker="Method"
+      title="Contrast the object, not the scene"
+      lede="PCD reweights the policy's own action distribution using an object-masked counterpart, at test time."
+    />
 
-            <!-- 跨策略适配说明：两类策略家族如何接入同一个 PCD 插件 -->
-            <div class="compat-card">
-              <div class="compat-title">A single plugin for both policy families</div>
-              <div class="compat-diagram">
-                <div class="family-chip f1">
-                  <span class="family-kind">Autoregressive</span>
-                  <span class="family-name">OpenVLA</span>
-                </div>
-                <div class="connector c1">
-                  <span class="conn-label">native action probabilities</span>
-                  <span class="conn-line"></span>
-                </div>
-                <div class="pcd-node">
-                  <span class="pcd-name">PCD</span>
-                  <span class="pcd-sub">training-free plugin</span>
-                </div>
-                <el-icon class="conv-arrow" :size="18"><Right /></el-icon>
-                <div class="out-node">
-                  <span class="out-name">Enhanced actions</span>
-                  <span class="out-sub">at test time</span>
-                </div>
+    <figure class="fig">
+      <div class="fig__frame">
+        <img :src="base + 'method.png'" alt="Overview of the Policy Contrastive Decoding pipeline" width="1583"
+          height="633" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 03</span>
+        <span class="fig__text">
+          The original observation <em>o</em> and its object-masked counterpart <em>ô</em> are both passed
+          to the same policy; the resulting action distributions are contrasted before execution.
+        </span>
+      </figcaption>
+    </figure>
 
-                <div class="family-chip f2">
-                  <span class="family-kind">Diffusion</span>
-                  <span class="family-name">Octo · π₀</span>
-                </div>
-                <div class="connector c2">
-                  <span class="conn-label">KDE-PM estimation</span>
-                  <span class="conn-line"></span>
-                </div>
-              </div>
-              <div class="compat-note">
-                Autoregressive policies expose action probability distributions natively, while diffusion-based
-                policies obtain them through KDE-based Probabilistic Modeling (KDE-PM). Either way, PCD plugs in
-                at test time — no fine-tuning, no access to model weights.
-              </div>
-            </div>
-        </el-col>
-    </el-row>
+    <div class="prose method__prose">
+      <method />
+    </div>
 
-  </div>
+    <div class="compat">
+      <p class="compat__kicker">
+        <span class="sec-head__dot" aria-hidden="true"></span>
+        Figure / Plugin
+      </p>
+      <h3 class="compat__title">One plugin, both policy families</h3>
+
+      <div class="compat__diagram">
+        <div class="family f1">
+          <span class="family__kind">Autoregressive</span>
+          <span class="family__name">OpenVLA</span>
+        </div>
+        <div class="connector c1">
+          <span class="connector__label">native action probabilities</span>
+          <span class="connector__line"></span>
+        </div>
+
+        <div class="pcd">
+          <span class="pcd__name">PCD</span>
+          <span class="pcd__sub">training-free</span>
+        </div>
+
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h15M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <div class="out">
+          <span class="out__name">Enhanced actions</span>
+          <span class="out__sub">at test time</span>
+        </div>
+
+        <div class="family f2">
+          <span class="family__kind">Diffusion</span>
+          <span class="family__name">Octo · π₀</span>
+        </div>
+        <div class="connector c2">
+          <span class="connector__label">KDE-PM estimation</span>
+          <span class="connector__line"></span>
+        </div>
+      </div>
+
+      <p class="compat__note">
+        Autoregressive policies expose action probability distributions natively, while diffusion-based
+        policies obtain them through KDE-based probabilistic modeling (KDE-PM). Either way, PCD plugs in at
+        test time — no fine-tuning, no access to model weights.
+      </p>
+    </div>
+  </section>
 </template>
 
 <style scoped>
-
-.caption-img {
-    margin: 20px 0;
-    border-radius: 12px;
-    border: 1px solid var(--pcd-border);
-    box-shadow: var(--pcd-shadow-soft);
+.method__prose {
+  margin-top: 1.8rem;
 }
 
-/* 跨策略适配说明卡 */
-.compat-card {
-  margin: 20px 0;
-  padding: 20px 22px;
-  border-radius: 16px;
-  background: var(--pcd-surface);
-  border: 1px solid var(--pcd-border);
+.compat {
+  margin-top: clamp(2.4rem, 4vw, 3.4rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
 }
 
-.compat-title {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--pcd-heading);
-  margin-bottom: 18px;
-  text-align: center;
+.compat__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  color: var(--ink-mute);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-/*
- * 流程网格（保证两行严格对齐）：
- * 列 1 = 策略家族，列 2 = 连接线，列 3 = PCD 节点，列 4 = 箭头，列 5 = 输出
- */
-.compat-diagram {
+.compat__title {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+
+/* Column 1 family · 2 connector · 3 PCD · 4 arrow · 5 output */
+.compat__diagram {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto auto minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) auto 40px minmax(0, 0.85fr);
   grid-template-areas:
-    "f1 c1 pcd arr out"
-    "f2 c2 pcd arr out";
-  gap: 16px 12px;
+    'f1 c1 pcd arrow out'
+    'f2 c2 pcd arrow out';
+  gap: 14px 12px;
   align-items: stretch;
+  margin-top: 1.5rem;
 }
 
 .f1 { grid-area: f1; }
@@ -102,172 +128,167 @@ import method from '../mds/method.mdx';
 .c1 { grid-area: c1; }
 .c2 { grid-area: c2; }
 
-.family-chip {
+.family {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid var(--pcd-border);
-  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--paper);
 }
 
-.family-kind {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+.family__kind {
+  color: var(--ink-mute);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--pcd-muted);
 }
 
-.family-name {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--pcd-heading);
+.family__name {
+  margin-top: 0.15rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
-/* 连接线：文字在上，线条在下（带箭头） */
 .connector {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 0.35rem;
 }
 
-.conn-label {
-  font-family: 'Inter', 'Noto Sans', sans-serif;
-  font-size: 11.5px;
-  color: var(--pcd-muted);
-  white-space: nowrap;
+.connector__label {
+  color: var(--ink-mute);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-align: center;
 }
 
-.conn-line {
+.connector__line {
   position: relative;
   width: 100%;
-  height: 2px;
-  border-radius: 2px;
-  background: #b7c9e4;
+  height: 1px;
+  background: var(--line-strong);
 }
 
-.conn-line::after {
-  content: "";
+.connector__line::after {
+  content: '';
   position: absolute;
-  right: -1px;
+  right: 0;
   top: 50%;
   transform: translateY(-50%);
-  border-left: 7px solid #b7c9e4;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
+  border-left: 5px solid var(--line-strong);
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
 }
 
-/* PCD 节点 */
-.pcd-node {
+.pcd {
   grid-area: pcd;
   align-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 14px 22px;
-  border-radius: 14px;
-  background: linear-gradient(150deg, var(--pcd-accent), #7c5cf0);
-  box-shadow: 0 8px 24px rgba(50, 115, 220, 0.35);
+  justify-content: center;
+  min-height: 84px;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
 }
 
-.pcd-name {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: #ffffff;
+.pcd__name {
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-.pcd-sub {
-  font-family: 'Inter', 'Noto Sans', sans-serif;
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.88);
+.pcd__sub {
+  margin-top: 0.2rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-/* 汇聚箭头 */
-.conv-arrow {
-  grid-area: arr;
+.arrow {
+  grid-area: arrow;
   align-self: center;
   justify-self: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(50, 115, 220, 0.1);
-  color: var(--pcd-accent);
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
 }
 
-/* 输出节点 */
-.out-node {
+.out {
   grid-area: out;
   align-self: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 12px 18px;
-  border-radius: 12px;
-  background: #edf3fc;
-  border: 1px solid rgba(50, 115, 220, 0.35);
-}
-
-.out-name {
-  font-family: 'Google Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: #1d5fc2;
-}
-
-.out-sub {
-  font-family: 'Inter', 'Noto Sans', sans-serif;
-  font-size: 11.5px;
-  color: var(--pcd-muted);
-}
-
-.compat-note {
-  margin-top: 16px;
-  font-family: 'Inter', 'Noto Sans', sans-serif;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--pcd-muted);
+  justify-content: center;
+  min-height: 74px;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(31, 95, 150, 0.3);
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
   text-align: center;
 }
 
-/* 手机端：纵向堆叠 */
-@media (max-width: 768px) {
-  .compat-diagram {
+.out__name {
+  color: var(--accent-deep);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.out__sub {
+  margin-top: 0.1rem;
+  color: var(--ink-mute);
+  font-size: 0.68rem;
+}
+
+.compat__note {
+  max-width: 72ch;
+  margin: 1.3rem auto 0;
+  color: var(--ink-mute);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .compat__diagram {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "f1"
-      "c1"
-      "f2"
-      "c2"
-      "pcd"
-      "out";
+      'f1'
+      'c1'
+      'f2'
+      'c2'
+      'pcd'
+      'out';
     gap: 10px;
-    justify-items: center;
+    justify-items: stretch;
   }
 
-  .conv-arrow {
+  .arrow {
     display: none;
   }
 
-  .conn-line {
-    width: 64px;
+  .connector__line {
+    width: 72px;
   }
 
-  .compat-note {
-    text-align: justify;
+  .pcd {
+    min-height: 0;
+  }
+
+  .compat__note {
+    text-align: left;
   }
 }
-
 </style>
