@@ -1,11 +1,18 @@
 <script setup>
 import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Pagination } from 'swiper/modules'
+import { Autoplay, Pagination } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import DemoSlide from '../DemoSlide.vue'
 
-const modules = [Pagination]
+const modules = [Autoplay, Pagination]
+
+const reducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+const autoplay = reducedMotion
+  ? false
+  : { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }
 
 const seen = [
   { name: 'Baseline · Pick Coke Can', path: './videos/main/simpler/baseline/pick_coke_can.mp4' },
@@ -44,11 +51,12 @@ const isOurs = (name) => name.startsWith('PCD')
       :slides-per-view="1"
       :space-between="14"
       :breakpoints="{
-        560: { slidesPerView: 2, spaceBetween: 16 },
-        900: { slidesPerView: 4, spaceBetween: 18 },
+        560: { slidesPerView: 2, slidesPerGroup: 2, spaceBetween: 16 },
+        900: { slidesPerView: 4, slidesPerGroup: 2, spaceBetween: 18 },
       }"
       :loop="true"
       :speed="600"
+      :autoplay="autoplay"
       :pagination="{ clickable: true }"
     >
       <SwiperSlide v-for="image in seen" :key="image.path">
@@ -68,11 +76,12 @@ const isOurs = (name) => name.startsWith('PCD')
       :slides-per-view="1"
       :space-between="14"
       :breakpoints="{
-        560: { slidesPerView: 2, spaceBetween: 16 },
-        900: { slidesPerView: 4, spaceBetween: 18 },
+        560: { slidesPerView: 2, slidesPerGroup: 2, spaceBetween: 16 },
+        900: { slidesPerView: 4, slidesPerGroup: 2, spaceBetween: 18 },
       }"
       :loop="true"
       :speed="600"
+      :autoplay="autoplay"
       :pagination="{ clickable: true }"
     >
       <SwiperSlide v-for="image in unseen" :key="image.path">

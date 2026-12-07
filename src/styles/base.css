@@ -467,9 +467,11 @@ samp {
   margin-top: 2.1rem;
 }
 
-.demo__swiper {
+.demo__swiper.swiper {
   --swiper-theme-color: var(--accent);
-  padding-bottom: 1.7rem;
+  /* Swiper's reset sets padding:0 on .swiper; this compound selector keeps
+     the pagination clear of the media. */
+  padding-bottom: 2rem;
 }
 
 .demo__swiper .swiper-slide {
