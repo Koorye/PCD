@@ -69,6 +69,28 @@ const base = import.meta.env.BASE_URL
         </li>
       </ol>
 
+      <div class="prose mech__prose">
+        <p>
+          <strong>One annotation is enough.</strong> The first frame is the only one that needs a
+          prompt. A person can give a Point or a Box, or Grounding DINO can detect the target from
+          the language instruction; SAM 2 then propagates that mask through the trajectory and LaMa
+          removes the region. The manual cost is one interaction per trajectory, not one per step.
+        </p>
+        <p>
+          <strong>The mask is only as precise as the annotation.</strong> A human Point or Box tends
+          to isolate the object the instruction names; an open-vocabulary detector may return the
+          whole cabinet for “drawer”. The ablation in Analysis shows that all three schemes improve
+          the policies, with GDINO strongest on OpenVLA and Octo and comparable on π₀. No single
+          scheme wins every task, but none of them requires a different PCD hyperparameter.
+        </p>
+        <p>
+          <strong>The masked set can change with the task.</strong> For “move A near B”, all
+          task-relevant objects are masked at once, which outperforms masking one at a time. For a
+          long-horizon instruction such as “open the top drawer, then put the apple in it”, the
+          masked set follows the current sub-task — a plan an LLM can supply.
+        </p>
+      </div>
+
       <p class="mech__note">
         <b>For diffusion policies.</b> KDE-PM turns 24 sampled actions into a per-dimension
         probability with a Gaussian kernel and bandwidth <em>b</em>; PCD then contrasts
@@ -170,6 +192,14 @@ const base = import.meta.env.BASE_URL
   color: var(--ink);
   font-size: 0.95rem;
   font-weight: 600;
+}
+
+.mech__prose {
+  margin-top: 1.6rem;
+}
+
+.mech__prose p {
+  margin-bottom: 0.95em;
 }
 
 .mech__note {

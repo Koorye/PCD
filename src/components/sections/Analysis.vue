@@ -54,6 +54,13 @@ const base = import.meta.env.BASE_URL
           spread across methods is small.
         </div>
       </div>
+
+      <p class="analysis__note">
+        <strong>Why the gaps appear.</strong> A human Point or Box tends to isolate the drawer
+        named in the instruction; an open-vocabulary detector may return the whole cabinet. The
+        spread is a disagreement about object extent, not instability of PCD — which is why no
+        single scheme is best for every task.
+      </p>
     </div>
 
     <div class="block">
@@ -82,7 +89,8 @@ const base = import.meta.env.BASE_URL
         PCD roughly doubles the per-step forward cost, but the robot's physical execution
         dominates: end-to-end task time in the real world rises by 24%. The contrast is also
         more effective than classifier-free guidance on the same π₀ baseline — 68.1% vs 62.7%
-        success — for 1.29× CFG's per-step time.
+        success — for 1.29× CFG's per-step time. CFG steers the denoising loop itself; PCD is an
+        explicit post-hoc correction applied after sampling.
       </p>
     </div>
 
@@ -111,14 +119,83 @@ const base = import.meta.env.BASE_URL
       </div>
     </div>
 
+    <div class="block">
+      <div class="subhead">
+        <h3>What breaks it</h3>
+        <p class="subhead__meta">Failure modes</p>
+      </div>
+
+      <p class="analysis__note">
+        Track2Mask has two failure modes. If the detector misses the target in the initial
+        observation, no mask is produced and PCD's prediction reduces to the baseline. If the mask
+        is incomplete, the contrastive signal is diluted and the gain decays as more of the target
+        stays visible.
+      </p>
+
+      <table class="cost">
+        <caption>Pick coke can. β is the fraction of the target mask left unmasked.</caption>
+        <thead>
+          <tr><th scope="col">Setting</th><th scope="col">OpenVLA</th><th scope="col">π₀</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Baseline</th><td>25</td><td>84</td></tr>
+          <tr><th scope="row">PCD, β = 0</th><td>40</td><td>88</td></tr>
+          <tr><th scope="row">β = 0.2</th><td>32</td><td>88</td></tr>
+          <tr><th scope="row">β = 0.4</th><td>28</td><td>85</td></tr>
+          <tr><th scope="row">β = 0.6</th><td>27</td><td>84</td></tr>
+        </tbody>
+      </table>
+
+      <p class="block__note">
+        Both failure modes are rare in the paper's runs: Grounding DINO and SAM 2 localize and track
+        the targets reliably, and the gain only disappears once roughly 60% of the target is left
+        unmasked.
+      </p>
+    </div>
+
+    <div class="block">
+      <div class="subhead">
+        <h3>More objects, longer tasks</h3>
+        <p class="subhead__meta">Masking strategy</p>
+      </div>
+
+      <p class="analysis__note">
+        The mask is a set, not a single box. On two-object tasks, masking every task-relevant object
+        at once is the strongest of the four strategies; masking one object at a time is consistently
+        weaker. On a long-horizon task such as Apple Drawer, the set follows the current sub-task —
+        mask the top drawer to open it, then add the apple to place it.
+      </p>
+
+      <table class="cost">
+        <caption>Success rate (%). Mask A / B refer to the two objects named in the instruction.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Masked set</th>
+            <th scope="col">OpenVLA · Move Near</th>
+            <th scope="col">π₀ · Carrot Plate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A only</th><td>60</td><td>53</td></tr>
+          <tr><th scope="row">B only</th><td>50</td><td>62</td></tr>
+          <tr><th scope="row">A, then B</th><td>57</td><td>56</td></tr>
+          <tr><th scope="row">A and B</th><td>62</td><td>67</td></tr>
+        </tbody>
+      </table>
+
+      <p class="block__note">
+        This per-sub-task logic makes PCD compatible with an LLM planner: the planner decomposes the
+        instruction, and Track2Mask supplies the object set for each step.
+      </p>
+    </div>
+
     <div class="limits">
       <p class="limits__label">Limitations</p>
       <p>
         PCD needs a second forward pass and a detection-and-segmentation step at every
         observation, roughly doubling per-step latency. It corrects decisions at inference;
-        it does not stop a policy from learning spurious correlations in the first place.
-        Detection failures reduce PCD to the baseline, and incomplete masks degrade the gain
-        gradually — at 60% of the target region left unmasked, the improvement is gone.
+        it does not stop a policy from learning spurious correlations in the first place, and it
+        inherits the quality of the detector and mask described above.
       </p>
     </div>
   </section>
@@ -196,6 +273,22 @@ const base = import.meta.env.BASE_URL
 
 .cost td {
   color: var(--ink-soft);
+}
+
+.analysis__note {
+  max-width: none;
+  margin: 1.3rem 0 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.62;
+}
+
+.cost caption {
+  padding-bottom: 0.65rem;
+  color: var(--ink-mute);
+  font-size: var(--fs-micro);
+  line-height: 1.5;
+  text-align: left;
 }
 
 .block__note {

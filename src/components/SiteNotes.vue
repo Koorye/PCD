@@ -108,6 +108,14 @@ const notes = {
       term: 'LIBERO-90',
       gloss: 'A multi-task suite used to test PCD with a multi-view miniVLA policy, averaged over five tasks.',
     },
+    {
+      term: 'β (beta)',
+      gloss: 'Fraction of the target mask left unmasked in the incomplete-masking check; the gain decays as β grows.',
+    },
+    {
+      term: 'Multi-object masking',
+      gloss: 'Masking all task-relevant objects at once — the strongest strategy on the paper’s two-object tasks.',
+    },
   ],
   citation: [
     {
