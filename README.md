@@ -59,17 +59,27 @@ Highlights:
 
 ## Demos
 
-| Real world · Pick Ball | Real world · Move Near |
-|:---:|:---:|
-| **Baseline**<br><img src="examples/videos/main/real/baseline/pick_ball.gif" width="100%" /> | **Baseline**<br><img src="examples/videos/main/real/baseline/move_near.gif" width="100%" /> |
-| **+ PCD**<br><img src="examples/videos/main/real/pcd/pick_ball.gif" width="100%" /> | **+ PCD**<br><img src="examples/videos/main/real/pcd/move_near.gif" width="100%" /> |
+**Real world**
 
-| SIMPLER · Pick Coke Can | SIMPLER · Move Near |
-|:---:|:---:|
-| **Baseline**<br><img src="examples/videos/main/simpler/baseline/pick_coke_can.gif" width="100%" /> | **Baseline**<br><img src="examples/videos/main/simpler/baseline/move_near.gif" width="100%" /> |
-| **+ PCD**<br><img src="examples/videos/main/simpler/pcd/cut_pick_coke_can.gif" width="100%" /> | **+ PCD**<br><img src="examples/videos/main/simpler/pcd/cut_move_near.gif" width="100%" /> |
+| Pick Ball · Baseline | Pick Ball · +PCD | Move Near · Baseline | Move Near · +PCD |
+|:---:|:---:|:---:|:---:|
+| <img src="examples/videos/main/real/baseline/pick_ball.gif" width="100%" /> | <img src="examples/videos/main/real/pcd/pick_ball.gif" width="100%" /> | <img src="examples/videos/main/real/baseline/move_near.gif" width="100%" /> | <img src="examples/videos/main/real/pcd/move_near.gif" width="100%" /> |
 
-All 16 paired demos are on the [project page](https://koorye.github.io/PCD/#demos).
+| Banana Plate · Baseline | Banana Plate · +PCD | Stack Cube · Baseline | Stack Cube · +PCD |
+|:---:|:---:|:---:|:---:|
+| <img src="examples/videos/main/real/baseline/banana_plate.gif" width="100%" /> | <img src="examples/videos/main/real/pcd/banana_plate.gif" width="100%" /> | <img src="examples/videos/main/real/baseline/stack_cube.gif" width="100%" /> | <img src="examples/videos/main/real/pcd/stack_cube.gif" width="100%" /> |
+
+**SIMPLER**
+
+| Pick Coke Can · Baseline | Pick Coke Can · +PCD | Move Near · Baseline | Move Near · +PCD |
+|:---:|:---:|:---:|:---:|
+| <img src="examples/videos/main/simpler/baseline/pick_coke_can.gif" width="100%" /> | <img src="examples/videos/main/simpler/pcd/cut_pick_coke_can.gif" width="100%" /> | <img src="examples/videos/main/simpler/baseline/move_near.gif" width="100%" /> | <img src="examples/videos/main/simpler/pcd/cut_move_near.gif" width="100%" /> |
+
+| Carrot Plate · Baseline | Carrot Plate · +PCD | Eggplant Basket · Baseline | Eggplant Basket · +PCD |
+|:---:|:---:|:---:|:---:|
+| <img src="examples/videos/main/simpler/baseline/carrot_plate.gif" width="100%" /> | <img src="examples/videos/main/simpler/pcd/cut_carrot_plate.gif" width="100%" /> | <img src="examples/videos/main/simpler/baseline/eggplant_basket.gif" width="100%" /> | <img src="examples/videos/main/simpler/pcd/cut_eggplant_basket.gif" width="100%" /> |
+
+All 16 paired demos, including distractors, brightness, spatial relations and texture shifts, are on the [project page](https://koorye.github.io/PCD/#demos).
 
 ## Quick start
 
