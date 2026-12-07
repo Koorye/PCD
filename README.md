@@ -1,97 +1,125 @@
-# Policy Contrastive Decoding for Robotic Foundation Models
+<h1 align="center">Policy Contrastive Decoding</h1>
+<p align="center"><strong>for Robotic Foundation Models</strong></p>
+<p align="center"><strong>ICLR 2026</strong> · Training-free · Plug-and-play</p>
 
-Official implementation of the paper "[Policy Contrastive Decoding for Robotic Foundation Models](https://arxiv.org/abs/2505.13255)".
+<p align="center">
+  <a href="https://koorye.github.io/PCD/">Project page</a> ·
+  <a href="https://arxiv.org/abs/2505.13255">arXiv</a> ·
+  <a href="https://arxiv.org/pdf/2505.13255">PDF</a> ·
+  <a href="https://github.com/Koorye/PCD">Code</a> ·
+  <a href="https://github.com/Koorye/PCD-real">PCD-real</a> ·
+  <a href="https://github.com/Koorye/PCD-LeRobot">PCD-LeRobot</a>
+</p>
 
-> **Note**: We are doing our best to improve this work. If you have any questions or suggestions, please feel free to create an issue in this repo or contact us at shihan.wu.koorye@outlook.com.
+<p align="center">
+  <strong>Shihan Wu</strong> · First author (co-first with Xu Luo) ·
+  <a href="https://koorye.github.io/home/">Homepage</a> ·
+  <a href="https://scholar.google.com/citations?user=7VCaV5EAAAAJ">Google Scholar</a> ·
+  <a href="https://orcid.org/0000-0002-3910-6318">ORCID</a>
+</p>
 
-[[Project]](https://koorye.github.io/PCD) [[ArXiv]](https://arxiv.org/abs/2505.13255) [[PDF]](https://arxiv.org/pdf/2505.13255) [[PCD-real]](https://github.com/Koorye/PCD-real) [[PCD-LeRobot]](https://github.com/Koorye/PCD-LeRobot)
+> **My role.** I led the motivation, method, experiments, and all figures in this work.
+
+| **+108%** | **0** | **15** | **+29.7%** |
+|:---:|:---:|:---:|:---:|
+| real-world success (π₀) | training steps | manipulation tasks | simulation gain (Octo) |
+| π₀ · real world | test-time only | 9 simulated · 6 real | Octo · SIMPLER |
+
+**Authors:** **Shihan Wu**¹\*, Xu Luo¹\*, Ji Zhang²†, Junlin Xie¹, Jingkuan Song³, Heng Tao Shen³, Lianli Gao¹<br>
+¹University of Electronic Science and Technology of China · ²Southwest Jiaotong University · ³Tongji University<br>
+\* Equal contribution. † Corresponding author.
 
 ## News
-- 🔥**Jan, 26, 2026**: 🎉🎉Our paper has been accepted by **ICLR 2026**!🎉🎉
-- 🔥**Oct 13, 2025**: Our paper has been updated for better clarity and readability. The optimized version is now available on [arXiv](https://arxiv.org/abs/2505.13255).
-- 🔥**May 20, 2025**: The code is released and the paper is now available on [arXiv](https://arxiv.org/abs/2505.13255v1).
 
-## Introduction
+- **Jan 26, 2026** — PCD is accepted to **ICLR 2026**.
+- **Oct 13, 2025** — Updated paper on arXiv.
+- **May 20, 2025** — Code released; paper available on arXiv.
 
-> **Abstract** Generalist robot policies, or robotic foundation models, hold immense potential to enable flexible, general-purpose and dexterous robotic systems. Despite their advancements, our empirical experiments reveal that existing robot policies are prone to learning spurious correlations from pre-training trajectories, adversely affecting their generalization capabilities during inference. To tackle this, we propose a novel **Policy Contrastive Decoding (PCD)** approach, which redirects the robot policy’s focus toward object-relevant visual clues by contrasting action probability distributions derived from original and object-masked visual inputs. As a training-free method, our PCD can be used as a *plugin* to improve different types of robot policies without needing to finetune or access model weights. We conduct extensive experiments on top of three open-source robot policies, including the autoregressive policy **OpenVLA** and the diffusion-based policies **Octo** and $\pi_0$. The obtained results in both simulation and real-world environments prove PCD’s flexibility and effectiveness, e.g., PCD enhances the state-of-the-art policy $\pi_0$ by **8%** in the simulation environment and by **108%** in the real-world environment.
+## Overview
 
-![Policy Contrastive Decoding](examples/method.png)
+Generalist robot policies are prone to spurious correlations learned from pre-training trajectories, which hurts their generalization at inference. **Policy Contrastive Decoding (PCD)** redirects a policy toward object-relevant visual evidence by contrasting the action distributions produced from the original and object-masked observations.
 
-## Experiments
+PCD is **training-free** and **plug-and-play**: it needs neither fine-tuning nor access to the model weights. It works on both autoregressive policies (OpenVLA) and diffusion-based policies (Octo, π₀).
 
-### Overall Performance
+<p align="center">
+  <img src="examples/method.png" alt="Overview of Policy Contrastive Decoding" width="92%" />
+</p>
 
-**Simulated Environments**
+### How it works
 
-![Simpler Results](examples/simpler_results.png)
+1. **Mask the target object.** Obtain an object mask from an off-the-shelf detector and segmenter.
+2. **Score actions twice.** Run the policy on the original observation and on the object-masked observation.
+3. **Contrast at test time.** Reweight the two action distributions so that object-relevant evidence is amplified — no training, no weight access.
 
-**Real-world Environments**
+## Results
 
-![Real-world Results](examples/real_results.png)
+PCD improves three policy backbones across nine simulated and six real-world manipulation tasks.
 
-### Performance on Different Factors
+| SIMPLER | Real world |
+|:---:|:---:|
+| <img src="examples/simpler_results.png" alt="SIMPLER results" width="100%" /> | <img src="examples/real_results.png" alt="Real-world results" width="100%" /> |
+| **+29.7%** with Octo | **+108%** with π₀ |
 
-![Factors](examples/factors.png)
+Highlights:
 
-## Videos
+- **π₀:** +8% in simulation and +108% in the real world.
+- **Octo:** +29.7% on SIMPLER.
+- **OpenVLA:** consistently improved across tasks.
+- Robust to distractors, brightness, spatial relations, and table textures.
 
-### Real-world Environments
+<p align="center">
+  <img src="examples/factors.png" alt="PCD robustness under different visual factors" width="92%" />
+</p>
 
-> **Note**: The relevant code of the real-world experiments is available in [PCD-real](https://github.com/Koorye/PCD-real).
+## Demos
 
-| Baseline: Pick Ball                                             | Baseline: Move Near                                                             | Baseline: Banana Plate                                                         | Baseline: Stack Cube                                                       |
-|:-------------------------------------------------------------------:|:---------------------------------------------------------------------:|:--------------------------------------------------------------------:|:----------------------------------------------------------------:|
-| ![Pick Ball](examples/videos/main/real/baseline/pick_ball.gif)      | ![Move Near](examples/videos/main/real/baseline/move_near.gif)        | ![Banana Plate](examples/videos/main/real/baseline/banana_plate.gif) | ![Stack Cube](examples/videos/main/real/baseline/stack_cube.gif) |
-| **+Ours: Pick Ball**                                                      | **+Ours: Move Near**                                                        | **+Ours: Banana Plate**                                                    | **+Ours: Stack Cube**                                                  |
-| ![Pick Ball](examples/videos/main/real/pcd/pick_ball.gif)      | ![Move Near](examples/videos/main/real/pcd/move_near.gif)        | ![Banana Plate](examples/videos/main/real/pcd/banana_plate.gif) | ![Stack Cube](examples/videos/main/real/pcd/stack_cube.gif) |
-| **Baseline: Distractors**                                                     | **Baseline: Spatial Relation**                                                  | **Baseline: Brightness**                                                       | **Baseline: Texture**                                                      |
-| ![Distractors](examples/videos/factor/real/baseline/distractor.gif) | ![Spatial Relation](examples/videos/factor/real/baseline/spatial.gif) | ![Brightness](examples/videos/factor/real/baseline/brightness.gif)   | ![Texture](examples/videos/factor/real/baseline/texture.gif)     |
-| **+Ours: Distractors**                                                | **+Ours: Spatial Relation**                                             | **+Ours: Brightness**                                                  | **+Ours: Texture**                                                 |
-| ![Distractors](examples/videos/factor/real/pcd/distractor.gif) | ![Spatial Relation](examples/videos/factor/real/pcd/spatial.gif) | ![Brightness](examples/videos/factor/real/pcd/brightness.gif)   | ![Texture](examples/videos/factor/real/pcd/texture.gif)     |
+| Real world · Pick Ball | Real world · Move Near |
+|:---:|:---:|
+| **Baseline**<br><img src="examples/videos/main/real/baseline/pick_ball.gif" width="100%" /> | **Baseline**<br><img src="examples/videos/main/real/baseline/move_near.gif" width="100%" /> |
+| **+ PCD**<br><img src="examples/videos/main/real/pcd/pick_ball.gif" width="100%" /> | **+ PCD**<br><img src="examples/videos/main/real/pcd/move_near.gif" width="100%" /> |
 
-### Simulated Environments
+| SIMPLER · Pick Coke Can | SIMPLER · Move Near |
+|:---:|:---:|
+| **Baseline**<br><img src="examples/videos/main/simpler/baseline/pick_coke_can.gif" width="100%" /> | **Baseline**<br><img src="examples/videos/main/simpler/baseline/move_near.gif" width="100%" /> |
+| **+ PCD**<br><img src="examples/videos/main/simpler/pcd/cut_pick_coke_can.gif" width="100%" /> | **+ PCD**<br><img src="examples/videos/main/simpler/pcd/cut_move_near.gif" width="100%" /> |
 
-| Baseline: Pick Coke Can                                                             | Baseline: Move Near                                                             | Baseline: Carrot Plate                                                            | Baseline: Eggplant Basket                                                          |
-|:-------------------------------------------------------------------------:|:---------------------------------------------------------------------:|:-----------------------------------------------------------------------:|:------------------------------------------------------------------------:|
-| ![Pick Coke Can](examples/videos/main/simpler/baseline/pick_coke_can.gif) | ![Move Near](examples/videos/main/simpler/baseline/move_near.gif)     | ![Carrot Plate](examples/videos/main/simpler/baseline/carrot_plate.gif) | ![Stack Cube](examples/videos/main/simpler/baseline/eggplant_basket.gif) |
-| **+Ours: Pick Coke Can**                                                            | **+Ours: Move Near**                                                            | **+Ours: Carrot Plate**                                                           | **+Our: Eggplant Basket**                                                         |
-| ![Pick Coke Can](examples/videos/main/simpler/pcd/cut_pick_coke_can.gif) | ![Move Near](examples/videos/main/simpler/pcd/cut_move_near.gif)     | ![Carrot Plate](examples/videos/main/simpler/pcd/cut_carrot_plate.gif) | ![Stack Cube](examples/videos/main/simpler/pcd/cut_eggplant_basket.gif) |
-| **Baseline: Spatial Relation**                                                      | **Baseline: Brightness**                                                        | **Baseline: Texture**                                                             | **Baseline: Texture**                                                              |
-| ![Spatial Relation](examples/videos/factor/simpler/baseline/spatial.gif)  | ![Brightness](examples/videos/factor/simpler/baseline/brightness.gif) | ![Texture](examples/videos/factor/simpler/baseline/texture.gif)         | ![Distractors](examples/videos/factor/simpler/baseline/texture2.gif)     |
-| **+Ours: Spatial Relation**                                                     | **+Ours: Brightness**                                                       | **+Ours: Texture**                                                            | **+Ours: Texture**                                                             |
-| ![Spatial Relation](examples/videos/factor/simpler/pcd/cut_spatial.gif)  | ![Brightness](examples/videos/factor/simpler/pcd/cut_brightness.gif) | ![Texture](examples/videos/factor/simpler/pcd/cut_texture.gif)         | ![Distractors](examples/videos/factor/simpler/pcd/cut_texture2.gif)     |
+All 16 paired demos are on the [project page](https://koorye.github.io/PCD/#demos).
 
-## Running
-
-1. Clone this repository.
+## Quick start
 
 ```bash
 git clone https://github.com/Koorye/PCD.git
-```
+cd PCD
 
-2. Install all dependencies.
-
-```bash
 conda create -n pcd python=3.10
 conda activate pcd
 bash scripts/install_dependencies.sh
-```
 
-3. Download model checkpoints.
-
-> **Note**: Some of the checkpoints cannot be downloaded directly, you may need to download them manually from the links provided in the script.
-
-```bash
+# Some checkpoints must be downloaded manually; see the script for links.
 bash scripts/download_pretrained_weights.sh
+
+# Run evaluation on SIMPLER.
+bash scripts/default/inference/run.sh
 ```
 
-3. Run evaluation on simpler.
+For the real-world code, see [PCD-real](https://github.com/Koorye/PCD-real). For the LeRobot integration, see [PCD-LeRobot](https://github.com/Koorye/PCD-LeRobot).
 
-```bash
-bash scripts/default/inference/run.sh
+## Citation
+
+```bibtex
+@inproceedings{wu2026policy,
+  title     = {Policy Contrastive Decoding for Robotic Foundation Models},
+  author    = {Wu, Shihan and Luo, Xu and Zhang, Ji and Xie, Junlin
+               and Song, Jingkuan and Shen, Heng Tao and Gao, Lianli},
+  booktitle = {International Conference on Learning Representations},
+  month     = {April},
+  year      = {2026},
+  pages     = {112486--112506}
+}
 ```
 
 ## Acknowledgements
 
-Our work is built upon the following open-source projects: [SimplerEnv](https://github.com/simpler-env/SimplerEnv), [OpenVLA](https://github.com/openvla/openvla), [Octo](https://github.com/octo-models/octo), [Open Pi-0](https://github.com/allenzren/open-pi-zero), [Grounded SAM2](https://github.com/IDEA-Research/Grounded-SAM-2), [YOLO World](https://github.com/AILab-CVC/YOLO-World), [SED](https://github.com/xb534/SED), [Inpaint Anything](https://github.com/geekyutao/Inpaint-Anything).
-We thank the authors for releasing their code. If you use our model and code, please consider citing these works as well.
+Our work is built upon [SimplerEnv](https://github.com/simpler-env/SimplerEnv), [OpenVLA](https://github.com/openvla/openvla), [Octo](https://github.com/octo-models/octo), [Open Pi-0](https://github.com/allenzren/open-pi-zero), [Grounded SAM2](https://github.com/IDEA-Research/Grounded-SAM-2), [YOLO World](https://github.com/AILab-CVC/YOLO-World), [SED](https://github.com/xb534/SED), and [Inpaint Anything](https://github.com/geekyutao/Inpaint-Anything). We thank the authors for releasing their code.
+
+<p align="center"><sub>Project page and figures by <a href="https://koorye.github.io/home/">Shihan Wu</a>.</sub></p>
