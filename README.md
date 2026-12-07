@@ -123,16 +123,7 @@ For the real-world code, see [PCD-real](https://github.com/Koorye/PCD-real). For
 }
 ```
 
-## Credits
-
-PCD was led by **Shihan Wu**:
-
-- proposed the PCD formulation;
-- implemented PCD, PCD-real and PCD-LeRobot;
-- designed and ran the simulation and real-world experiments;
-- produced all figures and the project page.
-
-Maintained by [Shihan Wu](https://koorye.github.io/home/) · [shihan.wu.koorye@outlook.com](mailto:shihan.wu.koorye@outlook.com)
+Maintained by [Shihan Wu](https://koorye.github.io/home/) · [shihan.wu.koorye@outlook.com](mailto:shihan.wu.koorye@outlook.com).
 
 ## Acknowledgements
 
