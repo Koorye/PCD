@@ -510,6 +510,7 @@ samp {
 }
 
 .demo__media {
+  position: relative;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-sm);
@@ -532,6 +533,41 @@ samp {
   display: block;
   background: #fff;
   cursor: pointer;
+}
+
+/* A quiet play affordance: a hover triangle on pointer devices, a persistent
+   one on touch screens. It disappears as soon as the clip starts. */
+.demo__cue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.demo__media:hover .demo__cue {
+  opacity: 0.9;
+}
+
+.demo__cue svg {
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: var(--accent);
+  box-shadow: var(--e-1);
+}
+
+@media (hover: none) {
+  .demo__cue {
+    opacity: 0.9;
+  }
 }
 
 .demo__swiper .swiper-pagination {

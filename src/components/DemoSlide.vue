@@ -1,10 +1,10 @@
 <script setup>
 /**
- * One demo clip: a muted MP4 that only starts loading and playing when the
- * slide is near the viewport. The poster keeps the carousel still before that,
- * and a click toggles playback (also the only way in under reduced motion).
+ * One demo clip. The poster is all that is fetched until the reader hovers
+ * (mouse/pen) or taps (touch): only then is the MP4 address attached and
+ * played. Leaving the clip pauses it and rewinds to the poster frame.
  */
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, ref } from 'vue'
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -14,15 +14,20 @@ const props = defineProps({
 })
 
 const videoEl = ref(null)
+const loaded = ref(false)
+const playing = ref(false)
+
 const src = props.clip
 const poster = props.clip.replace(/\.mp4$/i, '.jpg')
-const reducedMotion =
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
 
-let observer = null
+const ensureLoaded = async () => {
+  if (loaded.value) return
+  loaded.value = true
+  await nextTick()
+}
 
-const play = () => {
+const play = async () => {
+  await ensureLoaded()
   videoEl.value?.play().catch(() => {})
 }
 
@@ -33,33 +38,26 @@ const pause = () => {
   try {
     video.currentTime = 0
   } catch {
-    /* the frame is not seekable yet; leaving it paused is enough */
+    /* no seekable frame yet; staying paused is enough */
   }
 }
 
-const toggle = () => {
+const toggle = async () => {
   const video = videoEl.value
   if (!video) return
-  if (video.paused) play()
+  if (video.paused) await play()
   else video.pause()
 }
 
-onMounted(() => {
-  if (reducedMotion || typeof IntersectionObserver === 'undefined') return
-  observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) play()
-      else pause()
-    },
-    { rootMargin: '120px 0px', threshold: 0.15 },
-  )
-  observer.observe(videoEl.value)
-})
+const onEnter = (event) => {
+  if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
+  play()
+}
 
-onBeforeUnmount(() => {
-  observer?.disconnect()
-  observer = null
-})
+const onLeave = (event) => {
+  if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
+  pause()
+}
 </script>
 
 <template>
@@ -69,14 +67,24 @@ onBeforeUnmount(() => {
   <div class="demo__media" :class="{ 'demo__media--wide': wide }">
     <video
       ref="videoEl"
-      :src="src"
+      :src="loaded ? src : undefined"
       :poster="poster"
       muted
       loop
       playsinline
       preload="none"
       :aria-label="label"
+      @pointerenter="onEnter"
+      @pointerleave="onLeave"
       @click="toggle"
+      @play="playing = true"
+      @pause="playing = false"
     ></video>
+
+    <span v-show="!playing" class="demo__cue" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 6.5v11l9-5.5-9-5.5Z" fill="currentColor" />
+      </svg>
+    </span>
   </div>
 </template>
