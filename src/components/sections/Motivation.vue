@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL
     />
 
     <div class="split">
-      <figure class="fig split__fig">
+      <figure class="fig split__fig fig--borderless">
         <div class="fig__frame">
           <img :src="base + 'motivation.png'" alt="Attention maps and failure cases of the baseline policy"
             width="792" height="704" loading="lazy" decoding="async" />
@@ -52,21 +52,51 @@ const base = import.meta.env.BASE_URL
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(1.6rem, 4vw, 3rem);
-  align-items: center;
+  align-items: stretch;
 }
 
 .split__fig {
+  align-self: start;
   margin: 0;
+}
+
+/* Let the copy fill the height of the figure beside it: the paragraph
+   spacing absorbs the slack at widths where the text sets shorter. */
+.split__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Fig. 2 is a screenshot rather than a plotted figure: let it sit on the
+   page without a drawn frame. */
+.split__fig .fig__frame {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Tune the right column to the height of the figure on the left. The
+   paragraphs come from MDX, so they are reached with :deep. */
+.split__text :deep(p) {
+  margin-bottom: 1.45em;
+}
+
+.split__text :deep(p:last-child) {
+  margin-bottom: 1.45em;
 }
 
 .cam {
   margin-top: 2.2rem;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.6rem;
+  }
+
+  .split__text {
+    justify-content: flex-start;
   }
 
   .split__fig {
