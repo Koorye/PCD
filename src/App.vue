@@ -11,6 +11,7 @@ import Method from './components/sections/Method.vue'
 import Experiments from './components/sections/Experiments.vue'
 import Analysis from './components/sections/Analysis.vue'
 import Citation from './components/sections/Citation.vue'
+import Credits from './components/Credits.vue'
 import Footer from './components/sections/Footer.vue'
 import BackTop from './components/BackTop.vue'
 import { PAPER_ACTIONS } from './data/paper'
@@ -44,6 +45,7 @@ const sections = [
         <Experiments />
         <Analysis />
         <Citation />
+        <Credits role-text="the first author" />
       </div>
       <SiteNotes :sections="sections" />
     </div>
