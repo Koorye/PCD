@@ -159,7 +159,14 @@ const currentNotes = computed(() => notes[active.value] ?? [])
   top: calc(var(--nav-h) + 2.8rem);
   z-index: 40;
   width: var(--toc-w);
+  max-height: calc(100vh - var(--nav-h) - 3.6rem);
+  overflow-y: auto;
+  scrollbar-width: none;
   transition: opacity var(--dur-3) var(--ease), transform var(--dur-3) var(--ease);
+}
+
+.notes::-webkit-scrollbar {
+  display: none;
 }
 
 .notes[data-hidden='true'] {
