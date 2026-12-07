@@ -1,10 +1,10 @@
 <script setup>
 /**
- * One demo clip. The poster is all that is fetched until the reader hovers
- * (mouse/pen) or taps (touch): only then is the MP4 address attached and
- * played. Leaving the clip pauses it and rewinds to the poster frame.
+ * One demo clip. The poster is all that is fetched until the clip is near the
+ * viewport; then the MP4 address is attached and playback starts automatically.
+ * Offscreen clips pause and rewind. Click (or tap) toggles playback.
  */
-import { nextTick, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -15,10 +15,14 @@ const props = defineProps({
 
 const videoEl = ref(null)
 const loaded = ref(false)
-const playing = ref(false)
 
 const src = props.clip
 const poster = props.clip.replace(/\.mp4$/i, '.jpg')
+const reducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+
+let observer = null
 
 const ensureLoaded = async () => {
   if (loaded.value) return
@@ -49,15 +53,22 @@ const toggle = async () => {
   else video.pause()
 }
 
-const onEnter = (event) => {
-  if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
-  play()
-}
+onMounted(() => {
+  if (reducedMotion || typeof IntersectionObserver === 'undefined') return
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) play()
+      else pause()
+    },
+    { rootMargin: '120px 0px', threshold: 0.15 },
+  )
+  observer.observe(videoEl.value)
+})
 
-const onLeave = (event) => {
-  if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
-  pause()
-}
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  observer = null
+})
 </script>
 
 <template>
@@ -74,17 +85,7 @@ const onLeave = (event) => {
       playsinline
       preload="none"
       :aria-label="label"
-      @pointerenter="onEnter"
-      @pointerleave="onLeave"
       @click="toggle"
-      @play="playing = true"
-      @pause="playing = false"
     ></video>
-
-    <span v-show="!playing" class="demo__cue" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M9 6.5v11l9-5.5-9-5.5Z" fill="currentColor" />
-      </svg>
-    </span>
   </div>
 </template>

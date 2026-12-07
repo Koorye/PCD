@@ -1,5 +1,5 @@
 <script setup>
-import DemoViewer from '../DemoViewer.vue'
+import DemoGrid from '../DemoGrid.vue'
 
 const seen = [
   {
@@ -49,13 +49,13 @@ const unseen = [
 </script>
 
 <template>
-  <DemoViewer
+  <DemoGrid
     title="SIMPLER"
     subtitle="seen tasks"
     meta="OpenVLA · Octo · π₀"
     :pairs="seen"
   />
-  <DemoViewer
+  <DemoGrid
     title="SIMPLER"
     subtitle="unseen factors"
     meta="OpenVLA · Octo · π₀"

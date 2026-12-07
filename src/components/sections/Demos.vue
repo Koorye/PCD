@@ -10,7 +10,7 @@ import DemoSimpler from './DemoSimpler.vue'
       index="01"
       kicker="Demonstrations"
       title="What PCD changes on the robot"
-      lede="Baseline and PCD for the same scenario, paired. The pair advances every six seconds; hover or tap a clip to play it, or pick a scenario above."
+      lede="Every scenario is shown as a Baseline / +PCD pair. Clips play automatically when they come into view; click a clip to pause it."
     />
     <DemoReal />
     <DemoSimpler />

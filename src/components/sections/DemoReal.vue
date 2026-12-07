@@ -1,5 +1,5 @@
 <script setup>
-import DemoViewer from '../DemoViewer.vue'
+import DemoGrid from '../DemoGrid.vue'
 
 // Each entry is one comparison pair: the baseline clip and the PCD clip for
 // the same task. The viewer advances one pair at a time.
@@ -59,13 +59,13 @@ const unseen = [
 </script>
 
 <template>
-  <DemoViewer
+  <DemoGrid
     title="Real world"
     subtitle="seen tasks"
     meta="π₀ backbone"
     :pairs="seen"
   />
-  <DemoViewer
+  <DemoGrid
     title="Real world"
     subtitle="unseen factors"
     meta="π₀ backbone"
