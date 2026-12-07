@@ -44,7 +44,7 @@ const copy = async () => {
 <template>
   <section id="citation" class="sec">
     <SectionHead
-      index="07"
+      index="08"
       kicker="Citation"
       title="BibTeX"
       lede="If PCD is useful in your work, please cite the ICLR 2026 paper."

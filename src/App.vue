@@ -2,12 +2,14 @@
 import SiteNav from './components/SiteNav.vue'
 import Hero from './components/Hero.vue'
 import SiteToc from './components/SiteToc.vue'
+import SiteNotes from './components/SiteNotes.vue'
 import Demos from './components/sections/Demos.vue'
 import Poster from './components/sections/Poster.vue'
 import Abstract from './components/sections/Abstract.vue'
 import Motivation from './components/sections/Motivation.vue'
 import Method from './components/sections/Method.vue'
 import Experiments from './components/sections/Experiments.vue'
+import Analysis from './components/sections/Analysis.vue'
 import Citation from './components/sections/Citation.vue'
 import Footer from './components/sections/Footer.vue'
 import BackTop from './components/BackTop.vue'
@@ -19,6 +21,7 @@ const sections = [
   { id: 'motivation', label: 'Motivation' },
   { id: 'method', label: 'Method' },
   { id: 'experiments', label: 'Experiments' },
+  { id: 'analysis', label: 'Analysis' },
   { id: 'citation', label: 'BibTeX' },
 ]
 </script>
@@ -38,8 +41,10 @@ const sections = [
         <Motivation />
         <Method />
         <Experiments />
+        <Analysis />
         <Citation />
       </div>
+      <SiteNotes :sections="sections" />
     </div>
   </main>
 

@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL
           height="633" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
-        <span class="fig__label">Fig. 03</span>
+        <span class="fig__label">Fig. 04</span>
         <span class="fig__text">
           The original observation <em>o</em> and its object-masked counterpart <em>ô</em> are both passed
           to the same policy; the resulting action distributions are contrasted before execution.
@@ -29,6 +29,51 @@ const base = import.meta.env.BASE_URL
 
     <div class="prose method__prose">
       <method />
+    </div>
+
+    <div class="mech">
+      <div class="subhead">
+        <h3>Track2Mask <span class="subhead__part">· one annotation, then tracking</span></h3>
+        <p class="subhead__meta">Object masking</p>
+      </div>
+
+      <figure class="fig">
+        <div class="fig__frame">
+          <img :src="base + 'track2mask.png'" alt="Track2Mask: annotate the object, track and segment it with SAM 2, then inpaint it"
+            width="1725" height="652" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="fig__cap">
+          <span class="fig__label">Fig. 05</span>
+          <span class="fig__text">
+            One annotation in the first frame is enough: SAM 2 tracks and segments the target
+            through the trajectory, and inpainting produces the object-masked counterpart used by PCD.
+          </span>
+        </figcaption>
+      </figure>
+
+      <ol class="mech__steps">
+        <li>
+          <span class="mech__n">01</span>
+          <b>Annotate once</b>
+          Give a Point or Box prompt, or let Grounding DINO detect the target in the initial observation.
+        </li>
+        <li>
+          <span class="mech__n">02</span>
+          <b>Track and segment</b>
+          SAM 2 follows the object through every subsequent observation, so the mask stays aligned with the scene.
+        </li>
+        <li>
+          <span class="mech__n">03</span>
+          <b>Inpaint the object</b>
+          LaMa erases the segmented region to produce the object-masked observation ô — what the policy sees when it has to ignore the target.
+        </li>
+      </ol>
+
+      <p class="mech__note">
+        <b>For diffusion policies.</b> KDE-PM turns 24 sampled actions into a per-dimension
+        probability with a Gaussian kernel and bandwidth <em>b</em>; PCD then contrasts
+        <em>p</em> and <em>p̂</em> exactly as in Eq. 2. No retraining and no model weights are needed.
+      </p>
     </div>
 
     <div class="compat">
@@ -85,6 +130,67 @@ const base = import.meta.env.BASE_URL
 <style scoped>
 .method__prose {
   margin-top: 1.8rem;
+}
+
+.mech {
+  margin-top: clamp(2.4rem, 4vw, 3.4rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.mech__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mech__steps li {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.mech__n {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.mech__steps b {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mech__note {
+  margin: 1.4rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  line-height: 1.65;
+}
+
+.mech__note b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .mech__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
 }
 
 .compat {
@@ -253,7 +359,7 @@ const base = import.meta.env.BASE_URL
 }
 
 .compat__note {
-  max-width: 72ch;
+
   margin: 1.3rem auto 0;
   color: var(--ink-mute);
   font-size: 0.82rem;

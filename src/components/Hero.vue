@@ -69,7 +69,7 @@ const news = [
 const stats = [
   { value: '+108%', label: 'Real-world success', sub: 'π₀ policy, vs. baseline' },
   { value: '0', label: 'Training required', sub: 'test-time, plug-and-play' },
-  { value: '3', label: 'Policy backbones', sub: 'OpenVLA · Octo · π₀' },
+  { value: '15', label: 'Manipulation tasks', sub: '9 simulated · 6 real-world' },
   { value: '+29.7%', label: 'Simulation gain', sub: 'Octo, vs. baseline' },
 ]
 </script>

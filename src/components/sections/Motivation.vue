@@ -29,6 +29,21 @@ const base = import.meta.env.BASE_URL
         <motivation />
       </div>
     </div>
+
+    <figure class="fig cam">
+      <div class="fig__frame">
+        <img :src="base + 'cam.png'" alt="CAM visualizations for OpenVLA across nine SIMPLER tasks"
+          width="1674" height="638" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="fig__cap">
+        <span class="fig__label">Fig. 03</span>
+        <span class="fig__text">
+          CAM for OpenVLA across the nine SIMPLER tasks. Red boxes mark regions the policy
+          over-emphasizes although they are irrelevant to the task; blue boxes mark target regions
+          it overlooks. The policy often reads the background instead of the object.
+        </span>
+      </figcaption>
+    </figure>
   </section>
 </template>
 
@@ -44,8 +59,8 @@ const base = import.meta.env.BASE_URL
   margin: 0;
 }
 
-.split__text {
-  font-size: var(--fs-body);
+.cam {
+  margin-top: 2.2rem;
 }
 
 @media (max-width: 860px) {

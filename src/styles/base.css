@@ -108,7 +108,7 @@ samp {
 
 /* ---- Layout shell ---- */
 .shell {
-  width: min(100% - var(--gutter) * 2, var(--shell));
+  width: min(100% - var(--gutter) * 2, var(--article-w));
   margin-inline: auto;
 }
 
@@ -118,31 +118,16 @@ samp {
   }
 }
 
-/* ---- Document: contents column + article column ---- */
+/* ---- Document ----
+   The article is one column. The contents and notes rails live in the page's
+   gutters (see SiteToc / SiteNotes), so they never take width from the body:
+   the article and the cover film share the same measure. */
 .doc {
-  display: grid;
-  grid-template-columns: var(--toc-w) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
   padding-block: 0 var(--section-y);
 }
 
 .doc__body {
-  min-width: 0;
-  max-width: var(--article);
-}
-
-@media (max-width: 1100px) {
-  .doc {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .doc__body {
-    max-width: var(--article);
-    margin-inline: auto;
-    width: 100%;
-  }
+  width: 100%;
 }
 
 /* ---- Sections ---- */
@@ -192,7 +177,7 @@ samp {
 }
 
 .sec-head__lede {
-  max-width: 62ch;
+  max-width: none;
   margin: 0.65rem 0 0;
   color: var(--ink-soft);
   font-size: var(--fs-lead);
@@ -226,10 +211,10 @@ samp {
 
 /* ---- Prose (MDX content) ---- */
 .prose {
-  max-width: var(--prose-max);
+  max-width: none;
   color: var(--ink-body);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
+  font-size: var(--fs-lead);
+  line-height: 1.62;
 }
 
 .prose p {
@@ -382,7 +367,7 @@ samp {
 }
 
 .fig__text {
-  max-width: 72ch;
+  max-width: none;
   color: var(--ink-soft);
 }
 
@@ -586,5 +571,11 @@ samp {
 
   .subhead__meta {
     text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .prose .katex-display {
+    font-size: 0.92em;
   }
 }

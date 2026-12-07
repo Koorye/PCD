@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL
           width="2041" height="615" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
-        <span class="fig__label">Fig. 04</span>
+        <span class="fig__label">Fig. 06</span>
         <div class="fig__text"><experiment /></div>
       </figcaption>
     </figure>
