@@ -1,28 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- The loading of KaTeX is deferred to speed up page rendering -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+    <!-- Primary -->
+    <title>PCD: Policy Contrastive Decoding for Robotic Foundation Models</title>
+    <meta
+      name="description"
+      content="PCD is a training-free test-time plugin for robot policies: contrasting original and object-masked action distributions improves OpenVLA, Octo and π₀ across 15 manipulation tasks. ICLR 2026."
+    />
+    <meta
+      name="keywords"
+      content="Policy Contrastive Decoding, PCD, robotic foundation models, vision-language-action models, robot manipulation, spurious correlations, test-time inference, OpenVLA, Octo, pi-zero, SIMPLER, ICLR 2026"
+    />
+    <meta
+      name="author"
+      content="Shihan Wu, Xu Luo, Ji Zhang, Junlin Xie, Jingkuan Song, Heng Tao Shen, Lianli Gao"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://koorye.github.io/PCD/" />
+    <link rel="alternate" hreflang="en" href="https://koorye.github.io/PCD/" />
+    <link rel="alternate" type="application/pdf" href="https://arxiv.org/pdf/2505.13255" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml" />
 
-    <!-- To automatically render math in text elements, include the auto-render extension: -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
-        onload="renderMathInElement(document.body);"></script>
-    
-    <!-- 注意：animate.css 保持关闭。v-animate-onscroll 的类名依赖此样式，一旦启用，
-         CDN 加载失败会导致所有带动画的区块停留在透明状态（内容不可见）。 -->
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.5.2/animate.min.css"> -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PCD · Policy Contrastive Decoding" />
+    <meta property="og:title" content="PCD: Policy Contrastive Decoding for Robotic Foundation Models" />
+    <meta
+      property="og:description"
+      content="A training-free test-time plugin that improves robot policies by contrasting original and object-masked action distributions. ICLR 2026."
+    />
+    <meta property="og:url" content="https://koorye.github.io/PCD/" />
+    <meta property="og:image" content="https://koorye.github.io/PCD/og-cover.jpg" />
+    <meta property="og:image:secure_url" content="https://koorye.github.io/PCD/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="PCD: Policy Contrastive Decoding for Robotic Foundation Models — ICLR 2026"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-04-24T00:00:00+00:00" />
+    <meta property="article:author" content="Shihan Wu" />
+    <meta property="article:author" content="Xu Luo" />
+    <meta property="article:author" content="Ji Zhang" />
+    <meta property="article:author" content="Junlin Xie" />
+    <meta property="article:author" content="Jingkuan Song" />
+    <meta property="article:author" content="Heng Tao Shen" />
+    <meta property="article:author" content="Lianli Gao" />
+    <meta property="article:tag" content="Robot learning" />
+    <meta property="article:tag" content="Vision-language-action models" />
+    <meta property="article:tag" content="Contrastive decoding" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Inter:wght@400;500;600;700&family=Noto+Sans&display=swap" rel="stylesheet">
-    
-    <meta charset="UTF-8">
-    <meta name="keywords" content="Policy Contrastive Decoding">
-    <meta name="description" content="policy contrastive decoding">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Policy Contrastive Decoding</title>
-    <script type="module" crossorigin src="/PCD/assets/index-cb8ad68d.js"></script>
-    <link rel="stylesheet" href="/PCD/assets/index-4284929c.css">
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PCD: Policy Contrastive Decoding for Robotic Foundation Models" />
+    <meta
+      name="twitter:description"
+      content="A training-free test-time plugin that improves robot policies by contrasting original and object-masked action distributions. ICLR 2026."
+    />
+    <meta name="twitter:image" content="https://koorye.github.io/PCD/og-cover.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="PCD: Policy Contrastive Decoding for Robotic Foundation Models — ICLR 2026"
+    />
+
+    <!-- Highwire / Google Scholar -->
+    <meta name="citation_title" content="Policy Contrastive Decoding for Robotic Foundation Models" />
+    <meta name="citation_author" content="Wu, Shihan" />
+    <meta name="citation_author" content="Luo, Xu" />
+    <meta name="citation_author" content="Zhang, Ji" />
+    <meta name="citation_author" content="Xie, Junlin" />
+    <meta name="citation_author" content="Song, Jingkuan" />
+    <meta name="citation_author" content="Shen, Heng Tao" />
+    <meta name="citation_author" content="Gao, Lianli" />
+    <meta name="citation_publication_date" content="2026/04/24" />
+    <meta
+      name="citation_conference_title"
+      content="International Conference on Learning Representations"
+    />
+    <meta name="citation_firstpage" content="112486" />
+    <meta name="citation_lastpage" content="112506" />
+    <meta name="citation_arxiv_id" content="2505.13255" />
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2505.13255" />
+    <meta
+      name="citation_keywords"
+      content="Policy Contrastive Decoding; robotic foundation models; robot manipulation; ICLR 2026"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "@id": "https://koorye.github.io/PCD/#paper",
+        "headline": "Policy Contrastive Decoding for Robotic Foundation Models",
+        "name": "PCD: Policy Contrastive Decoding for Robotic Foundation Models",
+        "description": "PCD is a training-free test-time plugin that redirects robot policies toward object-relevant visual cues by contrasting action distributions from original and object-masked observations.",
+        "abstract": "Robotic foundation models are prone to learning spurious correlations from pre-training trajectories. Policy Contrastive Decoding (PCD) is a training-free plugin that contrasts action probability distributions from original and object-masked observations, improving OpenVLA, Octo and π0 across 15 simulation and real-world manipulation tasks without fine-tuning or access to model weights.",
+        "url": "https://koorye.github.io/PCD/",
+        "mainEntityOfPage": "https://koorye.github.io/PCD/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://koorye.github.io/PCD/og-cover.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "datePublished": "2026-04-24",
+        "inLanguage": "en",
+        "identifier": "arXiv:2505.13255",
+        "author": [
+          { "@type": "Person", "name": "Shihan Wu" },
+          { "@type": "Person", "name": "Xu Luo" },
+          { "@type": "Person", "name": "Ji Zhang" },
+          { "@type": "Person", "name": "Junlin Xie" },
+          { "@type": "Person", "name": "Jingkuan Song" },
+          { "@type": "Person", "name": "Heng Tao Shen" },
+          { "@type": "Person", "name": "Lianli Gao" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "International Conference on Learning Representations (ICLR)"
+        },
+        "isPartOf": {
+          "@type": "PublicationIssue",
+          "name": "International Conference on Learning Representations (ICLR 2026)"
+        },
+        "about": [
+          "Robotic manipulation",
+          "Vision-language-action models",
+          "Contrastive decoding",
+          "Test-time inference"
+        ],
+        "keywords": [
+          "Policy Contrastive Decoding",
+          "robotic foundation models",
+          "robot manipulation",
+          "OpenVLA",
+          "Octo",
+          "pi-zero",
+          "ICLR 2026"
+        ],
+        "sameAs": [
+          "https://arxiv.org/abs/2505.13255",
+          "https://github.com/Koorye/PCD"
+        ]
+      }
+    </script>
+
+    <!-- KaTeX styles; the renderer runs at build time through rehype-katex. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+      integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP"
+      crossorigin="anonymous"
+    />
+    <script type="module" crossorigin src="/PCD/assets/index-5b9e39d4.js"></script>
+    <link rel="stylesheet" href="/PCD/assets/index-2deaa711.css">
   </head>
   <body>
     <div id="app"></div>
