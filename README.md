@@ -10,7 +10,7 @@
   <a href="https://github.com/Koorye/PCD-LeRobot">PCD-LeRobot</a>
 </p>
 
-<p align="center"><strong>Maintainer:</strong> <a href="https://koorye.github.io/home/">Shihan Wu</a></p>
+<p align="center"><strong>Maintainer:</strong> <a href="https://koorye.github.io/home/">Shihan Wu</a> · <a href="mailto:shihan.wu.koorye@outlook.com">shihan.wu.koorye@outlook.com</a></p>
 
 **TL;DR:** PCD improves three robot policies on nine simulated and six real-world tasks, with **+108%** real-world success on π₀ and **zero** training.
 
