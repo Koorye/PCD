@@ -1,5 +1,4 @@
-<h1 align="center">Policy Contrastive Decoding</h1>
-<p align="center"><strong>for Robotic Foundation Models</strong></p>
+<h1 align="center">Policy Contrastive Decoding for Robotic Foundation Models</h1>
 <p align="center"><strong>ICLR 2026</strong> · Training-free · Plug-and-play</p>
 
 <p align="center">
@@ -13,7 +12,7 @@
 
 <p align="center"><strong>Maintainer:</strong> Shihan Wu</p>
 
-PCD improves three policy backbones across nine simulated and six real-world tasks — **+108%** real-world success with π₀, with **zero** training.
+**TL;DR:** PCD improves three robot policies on nine simulated and six real-world tasks, with **+108%** real-world success on π₀ and **zero** training.
 
 ## News
 
@@ -41,21 +40,29 @@ PCD is **training-free** and **plug-and-play**: it needs neither fine-tuning nor
 
 PCD improves three policy backbones across nine simulated and six real-world manipulation tasks.
 
-| SIMPLER | Real world |
-|:---:|:---:|
-| <img src="examples/simpler_results.png" alt="SIMPLER results" width="100%" /> | <img src="examples/real_results.png" alt="Real-world results" width="100%" /> |
-| **+29.7%** with Octo | **+108%** with π₀ |
+### SIMPLER
 
-Highlights:
+<p align="center">
+  <img src="examples/simpler_results.png" alt="SIMPLER results" width="92%" />
+</p>
 
-- **π₀:** +8% in simulation and +108% in the real world.
-- **Octo:** +29.7% on SIMPLER.
-- **OpenVLA:** consistently improved across tasks.
-- Robust to distractors, brightness, spatial relations, and table textures.
+PCD improves Octo by **+29.7%** on SIMPLER and also raises OpenVLA, with no training.
+
+### Real world
+
+<p align="center">
+  <img src="examples/real_results.png" alt="Real-world results" width="92%" />
+</p>
+
+On π₀, PCD improves real-world success by **+108%** across six seen and unseen tasks.
+
+## Robustness
 
 <p align="center">
   <img src="examples/factors.png" alt="PCD robustness under different visual factors" width="92%" />
 </p>
+
+PCD remains effective under distractors, brightness changes, spatial relations and table textures.
 
 ## Demos
 
