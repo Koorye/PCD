@@ -11,23 +11,9 @@
   <a href="https://github.com/Koorye/PCD-LeRobot">PCD-LeRobot</a>
 </p>
 
-<p align="center">
-  <strong>Shihan Wu</strong> · First author (co-first with Xu Luo) ·
-  <a href="https://koorye.github.io/home/">Homepage</a> ·
-  <a href="https://scholar.google.com/citations?user=7VCaV5EAAAAJ">Google Scholar</a> ·
-  <a href="https://orcid.org/0000-0002-3910-6318">ORCID</a>
-</p>
+<p align="center"><strong>Maintainer:</strong> Shihan Wu</p>
 
-> **My role.** I led the motivation, method, experiments, and all figures in this work.
-
-| **+108%** | **0** | **15** | **+29.7%** |
-|:---:|:---:|:---:|:---:|
-| real-world success (π₀) | training steps | manipulation tasks | simulation gain (Octo) |
-| π₀ · real world | test-time only | 9 simulated · 6 real | Octo · SIMPLER |
-
-**Authors:** **Shihan Wu**¹\*, Xu Luo¹\*, Ji Zhang²†, Junlin Xie¹, Jingkuan Song³, Heng Tao Shen³, Lianli Gao¹<br>
-¹University of Electronic Science and Technology of China · ²Southwest Jiaotong University · ³Tongji University<br>
-\* Equal contribution. † Corresponding author.
+PCD improves three policy backbones across nine simulated and six real-world tasks — **+108%** real-world success with π₀, with **zero** training.
 
 ## News
 
@@ -121,5 +107,3 @@ For the real-world code, see [PCD-real](https://github.com/Koorye/PCD-real). For
 ## Acknowledgements
 
 Our work is built upon [SimplerEnv](https://github.com/simpler-env/SimplerEnv), [OpenVLA](https://github.com/openvla/openvla), [Octo](https://github.com/octo-models/octo), [Open Pi-0](https://github.com/allenzren/open-pi-zero), [Grounded SAM2](https://github.com/IDEA-Research/Grounded-SAM-2), [YOLO World](https://github.com/AILab-CVC/YOLO-World), [SED](https://github.com/xb534/SED), and [Inpaint Anything](https://github.com/geekyutao/Inpaint-Anything). We thank the authors for releasing their code.
-
-<p align="center"><sub>Project page and figures by <a href="https://koorye.github.io/home/">Shihan Wu</a>.</sub></p>
