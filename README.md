@@ -12,7 +12,6 @@
 
 <p align="center"><strong>First author &amp; lead developer:</strong> <a href="https://koorye.github.io/home/">Shihan Wu</a> · <a href="mailto:shihan.wu.koorye@outlook.com">shihan.wu.koorye@outlook.com</a></p>
 
-<p align="center"><strong>Shihan Wu</strong> led the method, implementation, experiments, and figures.</p>
 
 **TL;DR:** PCD improves three robot policies on nine simulated and six real-world tasks, with **+108%** real-world success on π₀ and **zero** training.
 
@@ -123,7 +122,7 @@ For the real-world code, see [PCD-real](https://github.com/Koorye/PCD-real). For
 }
 ```
 
-Maintained by [Shihan Wu](https://koorye.github.io/home/) · [shihan.wu.koorye@outlook.com](mailto:shihan.wu.koorye@outlook.com).
+Project by [Shihan Wu](https://koorye.github.io/home/), the first author of this work. He led the motivation, method, experiments, and all figures.
 
 ## Acknowledgements
 
