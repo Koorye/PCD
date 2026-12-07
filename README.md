@@ -10,7 +10,9 @@
   <a href="https://github.com/Koorye/PCD-LeRobot">PCD-LeRobot</a>
 </p>
 
-<p align="center"><strong>Maintainer:</strong> <a href="https://koorye.github.io/home/">Shihan Wu</a> · <a href="mailto:shihan.wu.koorye@outlook.com">shihan.wu.koorye@outlook.com</a></p>
+<p align="center"><strong>First author &amp; lead developer:</strong> <a href="https://koorye.github.io/home/">Shihan Wu</a> (co-first with Xu Luo) · <a href="mailto:shihan.wu.koorye@outlook.com">Email</a></p>
+
+<p align="center">Led the method, implementation, experiments, and figures. <strong>Code:</strong> PCD · PCD-real · PCD-LeRobot</p>
 
 **TL;DR:** PCD improves three robot policies on nine simulated and six real-world tasks, with **+108%** real-world success on π₀ and **zero** training.
 
@@ -120,6 +122,17 @@ For the real-world code, see [PCD-real](https://github.com/Koorye/PCD-real). For
   pages     = {112486--112506}
 }
 ```
+
+## Credits
+
+PCD was led by **Shihan Wu** (co-first author with Xu Luo):
+
+- proposed the PCD formulation;
+- implemented PCD, PCD-real and PCD-LeRobot;
+- designed and ran the simulation and real-world experiments;
+- produced all figures and the project page.
+
+Maintained by [Shihan Wu](https://koorye.github.io/home/) · [shihan.wu.koorye@outlook.com](mailto:shihan.wu.koorye@outlook.com)
 
 ## Acknowledgements
 
