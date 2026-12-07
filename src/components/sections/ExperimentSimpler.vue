@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL
 
     <figure class="fig">
       <div class="fig__frame">
-        <img :src="base + 'simpler_results.png'" alt="SIMPLER success rates for OpenVLA, Octo and pi-zero with and without PCD"
+        <img :src="base + 'simpler_results.webp'" alt="SIMPLER success rates for OpenVLA, Octo and pi-zero with and without PCD"
           width="2041" height="615" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">

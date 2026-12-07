@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL
 
       <figure class="fig">
         <div class="fig__frame">
-          <img :src="base + 'ablations.png'" alt="Ablation curves for alpha, object detectors and inpainting methods"
+          <img :src="base + 'ablations.webp'" alt="Ablation curves for alpha, object detectors and inpainting methods"
             width="1662" height="423" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fig__cap">

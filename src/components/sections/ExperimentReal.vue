@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL
 
     <figure class="fig">
       <div class="fig__frame">
-        <img :src="base + 'real_results.png'" alt="Real-world success rates and time costs with and without PCD"
+        <img :src="base + 'real_results.webp'" alt="Real-world success rates and time costs with and without PCD"
           width="2241" height="681" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">

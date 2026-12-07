@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL
     <div class="split">
       <figure class="fig split__fig fig--borderless">
         <div class="fig__frame">
-          <img :src="base + 'motivation.png'" alt="Attention maps and failure cases of the baseline policy"
+          <img :src="base + 'motivation.webp'" alt="Attention maps and failure cases of the baseline policy"
             width="792" height="704" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fig__cap">
@@ -32,7 +32,7 @@ const base = import.meta.env.BASE_URL
 
     <figure class="fig cam">
       <div class="fig__frame">
-        <img :src="base + 'cam.png'" alt="CAM visualizations for OpenVLA across nine SIMPLER tasks"
+        <img :src="base + 'cam.webp'" alt="CAM visualizations for OpenVLA across nine SIMPLER tasks"
           width="1674" height="638" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">

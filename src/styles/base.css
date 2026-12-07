@@ -521,10 +521,17 @@ samp {
   aspect-ratio: 16 / 9;
 }
 
-.demo__media img {
+.demo__media img,
+.demo__media video {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.demo__media video {
+  display: block;
+  background: #fff;
+  cursor: pointer;
 }
 
 .demo__swiper .swiper-pagination {

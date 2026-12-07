@@ -1,7 +1,12 @@
 <script setup>
 // public assets are addressed through BASE_URL so the page also works
 // when it is deployed under a repository sub-path such as /PCD/.
-const videoSrc = import.meta.env.BASE_URL + 'videos/overview.mp4'
+// Phones get a 960px cut; the desktop cut is 1280px for the 960px frame.
+const smallScreen =
+  typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches
+const videoSrc =
+  import.meta.env.BASE_URL + (smallScreen ? 'videos/overview-960.mp4' : 'videos/overview.mp4')
+const videoPoster = import.meta.env.BASE_URL + 'videos/overview-poster.jpg'
 </script>
 
 <template>
@@ -9,6 +14,7 @@ const videoSrc = import.meta.env.BASE_URL + 'videos/overview.mp4'
     <div class="fig__frame">
       <video
         :src="videoSrc"
+        :poster="videoPoster"
         autoplay
         controls
         loop

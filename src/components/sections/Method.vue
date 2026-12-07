@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL
 
     <figure class="fig">
       <div class="fig__frame">
-        <img :src="base + 'method.png'" alt="Overview of the Policy Contrastive Decoding pipeline" width="1583"
+        <img :src="base + 'method.webp'" alt="Overview of the Policy Contrastive Decoding pipeline" width="1583"
           height="633" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL
 
       <figure class="fig">
         <div class="fig__frame">
-          <img :src="base + 'track2mask.png'" alt="Track2Mask: annotate the object, track and segment it with SAM 2, then inpaint it"
+          <img :src="base + 'track2mask.webp'" alt="Track2Mask: annotate the object, track and segment it with SAM 2, then inpaint it"
             width="1725" height="652" loading="lazy" decoding="async" />
         </div>
         <figcaption class="fig__cap">

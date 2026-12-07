@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL
 
     <figure class="fig">
       <div class="fig__frame">
-        <img :src="base + 'factors.png'" alt="Success rates across spurious-correlation factors with and without PCD"
+        <img :src="base + 'factors.webp'" alt="Success rates across spurious-correlation factors with and without PCD"
           width="1847" height="1113" loading="lazy" decoding="async" />
       </div>
       <figcaption class="fig__cap">
