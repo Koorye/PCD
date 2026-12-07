@@ -10,7 +10,7 @@ import DemoSimpler from './DemoSimpler.vue'
       index="01"
       kicker="Demonstrations"
       title="What PCD changes on the robot"
-      lede="Paired rollouts on real-world tasks and the SIMPLER benchmark — the same policy, with and without the PCD plugin."
+      lede="Baseline and PCD for the same scenario, paired. The pair advances every six seconds; hover or tap a clip to play it, or pick a scenario above."
     />
     <DemoReal />
     <DemoSimpler />

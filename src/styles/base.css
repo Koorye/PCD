@@ -457,25 +457,10 @@ samp {
   border: 0;
 }
 
-/* ---- Demo carousels (shared by the real-world and SIMPLER blocks) ---- */
+/* ---- Demo pairs (shared by the real-world and SIMPLER blocks) ---- */
 .subhead__part {
   color: var(--ink-mute);
   font-weight: 400;
-}
-
-.demo {
-  margin-top: 2.1rem;
-}
-
-.demo__swiper.swiper {
-  --swiper-theme-color: var(--accent);
-  /* Swiper's reset sets padding:0 on .swiper; this compound selector keeps
-     the pagination clear of the media. */
-  padding-bottom: 2rem;
-}
-
-.demo__swiper .swiper-slide {
-  height: auto;
 }
 
 .demo__name {
@@ -564,28 +549,6 @@ samp {
   .demo__cue {
     opacity: 0.9;
   }
-}
-
-.demo__swiper .swiper-pagination {
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  gap: 5px;
-}
-
-.demo__swiper .swiper-pagination-bullet {
-  width: 5px;
-  height: 5px;
-  margin: 0 !important;
-  background: var(--line-strong);
-  opacity: 1;
-  transition: background var(--dur-2) var(--ease), width var(--dur-2) var(--ease);
-}
-
-.demo__swiper .swiper-pagination-bullet-active {
-  width: 16px;
-  border-radius: var(--r-pill);
-  background: var(--accent);
 }
 
 /* ---- Experiment blocks ---- */
