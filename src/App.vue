@@ -13,6 +13,7 @@ import Analysis from './components/sections/Analysis.vue'
 import Citation from './components/sections/Citation.vue'
 import Footer from './components/sections/Footer.vue'
 import BackTop from './components/BackTop.vue'
+import { PAPER_ACTIONS } from './data/paper'
 
 const sections = [
   { id: 'demos', label: 'Demonstrations' },
@@ -27,7 +28,7 @@ const sections = [
 </script>
 
 <template>
-  <SiteNav project="PCD" venue="ICLR 2026" />
+  <SiteNav project="PCD" venue="ICLR 2026" :actions="PAPER_ACTIONS" />
 
   <main>
     <Hero />

@@ -4,6 +4,7 @@
  * four-number statement band, followed by the overview film.
  */
 import Video from './sections/Video.vue'
+import { PAPER_ACTIONS } from '../data/paper'
 
 const authors = [
   { name: 'Shihan Wu', flag: '1*', href: 'https://koorye.github.io/home/' },
@@ -21,26 +22,7 @@ const affiliations = [
   { flag: '3', name: 'Tongji University' },
 ]
 
-const actions = [
-  {
-    name: 'arXiv',
-    href: 'https://arxiv.org/abs/2505.13255',
-    primary: true,
-    icon: 'external',
-  },
-  {
-    name: 'PDF',
-    href: 'https://arxiv.org/pdf/2505.13255',
-    primary: false,
-    icon: 'document',
-  },
-  {
-    name: 'Code',
-    href: 'https://github.com/Koorye/PCD',
-    primary: false,
-    icon: 'code',
-  },
-]
+const actions = PAPER_ACTIONS
 
 const news = [
   {
