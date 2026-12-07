@@ -18,6 +18,11 @@ const allPublications = 'https://koorye.github.io/home/#publications'
 
 const papers = [
   {
+    name: 'HumanCOIN: 12,500-Hour Egocentric Manipulation Dataset',
+    venue: '2026',
+    link: 'https://flagopen.github.io/HumanCOIN/',
+  },
+  {
     name: 'RoboCOIN: Open-Sourced Bimanual Robotic Data Collection',
     venue: '2025',
     link: 'https://flagopen.github.io/RoboCOIN/',
